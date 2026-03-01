@@ -30,7 +30,14 @@ sudo apt install -y \
   gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good
 
+# install pipenv if needed
 python3 -m pip install --user pipenv
+
+# install exactly what's in Pipfile.lock (preferred)
+pipenv sync --dev
+
+# or (less strict) install from Pipfile
+pipenv install --dev
 ```
 
 # Running Demos

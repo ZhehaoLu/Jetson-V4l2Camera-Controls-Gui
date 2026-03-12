@@ -1,5 +1,13 @@
 # core/device.py
 
+"""
+Copyright (c) 2026 Zhehao Lu
+All rights reserved.
+
+This source code may not be copied, modified, distributed, or used
+without explicit written permission from the author.
+"""
+
 from __future__ import annotations
 
 from typing import List
@@ -10,9 +18,6 @@ from core import v4l2_ctrls, v4l2_caps
 class V4L2Device:
     """
     High-level device abstraction.
-
-    The GUI should talk to this class,
-    not directly to v4l2_caps or v4l2_ctrls.
     """
 
     def __init__(self, path: str):

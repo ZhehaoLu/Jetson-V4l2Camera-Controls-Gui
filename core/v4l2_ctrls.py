@@ -1,6 +1,12 @@
 # v4l2_ctrls.py
 """
 Utility module for querying and parsing V4L2 controls.
+
+Copyright (c) 2026 Zhehao Lu
+All rights reserved.
+
+This source code may not be copied, modified, distributed, or used
+without explicit written permission from the author.
 """
 
 from __future__ import annotations

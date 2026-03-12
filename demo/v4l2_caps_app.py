@@ -3,10 +3,15 @@
 """
 CLI app that uses v4l2_caps.py utilities.
 
+Copyright (c) 2026 Zhehao Lu
+All rights reserved.
+
+This source code may not be copied, modified, distributed, or used
+without explicit written permission from the author.
+
 Usage:
   python3 apps/v4l2_caps_app.py
   python3 apps/v4l2_caps_app.py --dev /dev/video0
-  python3 apps/v4l2_caps_app.py --json
 """
 
 from __future__ import annotations

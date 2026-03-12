@@ -1,5 +1,13 @@
 # gui/widgets.py
 
+"""
+Copyright (c) 2026 Zhehao Lu
+All rights reserved.
+
+This source code may not be copied, modified, distributed, or used
+without explicit written permission from the author.
+"""
+
 from __future__ import annotations
 
 from PySide6 import QtWidgets, QtCore

@@ -2,6 +2,12 @@
 """
 Pure V4L2 capability utilities.
 
+Copyright (c) 2026 Zhehao Lu
+All rights reserved.
+
+This source code may not be copied, modified, distributed, or used
+without explicit written permission from the author.
+
 Provides:
   - list_video_devices()
   - get_capabilities(dev) -> list[Capability]

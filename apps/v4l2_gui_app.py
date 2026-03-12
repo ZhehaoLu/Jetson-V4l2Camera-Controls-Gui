@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 # apps/v4l2_gui_app.py
 
+"""
+Copyright (c) 2026 Zhehao Lu
+All rights reserved.
+
+This source code may not be copied, modified, distributed, or used
+without explicit written permission from the author.
+"""
+
 import os
 import sys
 

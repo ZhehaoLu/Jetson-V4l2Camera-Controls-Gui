@@ -14,8 +14,10 @@ def create_control_widget(ctrl: Ctrl, device: V4L2Device) -> QtWidgets.QWidget:
 
     Supports:
         - int
+        - int64
         - bool
         - menu
+        - intmenu
         - button
 
     Minimal logic, clean wiring.

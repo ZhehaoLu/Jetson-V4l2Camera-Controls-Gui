@@ -1,10 +1,6 @@
 # v4l2_caps.py
 """
-Pure V4L2 capability utilities (no GUI, no CLI app entrypoint).
-
-Mental model:
-  A camera exposes capabilities as combinations of:
-    (pixel_format fourcc, resolution width×height, framerate num/den)
+Pure V4L2 capability utilities.
 
 Provides:
   - list_video_devices()
@@ -43,7 +39,7 @@ class Resolution:
 @dataclass(frozen=True)
 class FrameRate:
     num: int
-    den: int  # rational
+    den: int
 
     def fps(self) -> float:
         return self.num / self.den if self.den else 0.0
@@ -71,7 +67,7 @@ def sh(cmd: List[str]) -> str:
 
 def list_video_devices() -> List[str]:
     """
-    Returns sorted /dev/videoN nodes (ignores /dev/videoX-foo).
+    Returns sorted /dev/videoN nodes.
     """
     devs = glob.glob("/dev/video*")
     devs = [d for d in devs if re.fullmatch(r"/dev/video\d+", d)]
@@ -89,15 +85,23 @@ def v4l2_list_formats_ext(dev: str) -> str:
 # ----------------------------
 # Parsing
 # ----------------------------
+
+# fourcc: the 4-character pixel format code, e.g. "UYVY", "MJPG"
+# desc:   the optional parenthesized description, e.g. "(UYVY 4:2:2)"
 _FMT_RE = re.compile(r"\[\d+\]:\s+'(?P<fourcc>.{4})'\s*(?P<desc>\(.*\))?")
+
+# Match a frame-size line such as:
+# Size: Discrete 1920x1080 - w: width - h: height
 _SIZE_RE = re.compile(r"Size:\s+Discrete\s+(?P<w>\d+)x(?P<h>\d+)")
+
+# fps: the numeric fps value as text
 _FPS_RE = re.compile(r"\((?P<fps>[\d.]+)\s+fps\)")
 
 
 def _fps_float_to_fraction(fps: float) -> Fraction:
     """
-    Best-effort: convert float fps into a rational.
-    limit_denominator avoids ugly fractions like 2997/100.0000002.
+    convert float fps into a rational
+    limit_denominator avoids ugly fractions like 2997/100.0000002
     """
     if fps <= 0:
         return Fraction(0, 1)
@@ -107,7 +111,7 @@ def _fps_float_to_fraction(fps: float) -> Fraction:
 def parse_v4l2_formats_ext(text: str) -> Tuple[List[Capability], List[PixelFormat]]:
     """
     Parse v4l2-ctl --list-formats-ext into:
-      - flat list of Capability (fourcc, resolution, framerate)
+      - list of Capability (fourcc, resolution, framerate)
       - list of PixelFormat (fourcc + optional description)
     """
     capabilities: List[Capability] = []
@@ -144,7 +148,6 @@ def parse_v4l2_formats_ext(text: str) -> Tuple[List[Capability], List[PixelForma
             if cap not in capabilities:
                 capabilities.append(cap)
 
-    # Stable ordering for UI / output
     capabilities.sort(
         key=lambda c: (
             c.fourcc,
@@ -160,17 +163,15 @@ def parse_v4l2_formats_ext(text: str) -> Tuple[List[Capability], List[PixelForma
 
 
 def get_capabilities(dev: str) -> List[Capability]:
-    """
-    Convenience: query device and return flat Capability list.
-    """
+
     txt = v4l2_list_formats_ext(dev)
     caps, _ = parse_v4l2_formats_ext(txt)
     return caps
 
 
-# ----------------------------
-# Helper "views" for a 3-selector UI
-# ----------------------------
+# -------
+# Helper
+# -------
 def available_formats(caps: Iterable[Capability]) -> List[str]:
     return sorted({c.fourcc for c in caps})
 

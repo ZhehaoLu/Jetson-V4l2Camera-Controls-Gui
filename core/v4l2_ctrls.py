@@ -1,9 +1,6 @@
 # v4l2_ctrls.py
 """
 Utility module for querying and parsing V4L2 controls.
-
-Requires:
-    v4l2-ctl available in PATH
 """
 
 from __future__ import annotations
@@ -150,3 +147,9 @@ def set_ctrl(dev: str, name: str, value: str | int) -> None:
 
 def get_ctrl(dev: str, name: str) -> str:
     return sh(["v4l2-ctl", "-d", dev, "-C", name]).strip()
+
+
+SUPPORTED_CTRL_TYPES = {"int", "int64", "bool", "menu", "intmenu", "button", "str"}
+
+def is_control_type_supported(ctrl: Ctrl) -> bool:
+    return ctrl.definition.ctrl_type in SUPPORTED_CTRL_TYPES

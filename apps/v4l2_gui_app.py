@@ -12,6 +12,7 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from core.device import V4L2Device
+from core.v4l2_ctrls import is_control_type_supported
 from gui.widgets import create_control_widget
 
 
@@ -218,7 +219,6 @@ class V4L2GuiApp(QtWidgets.QWidget):
             self.on_format_changed(self.format_combo.currentText())
 
         # -------- CONTROLS SECTION --------
-        # -------- CONTROLS SECTION --------
         controls_label = QtWidgets.QLabel("Controls")
         controls_label.setStyleSheet("font-weight: bold; font-size: 16px;")
         self.content_layout.addWidget(controls_label)
@@ -236,6 +236,10 @@ class V4L2GuiApp(QtWidgets.QWidget):
         groups: dict[str, QtWidgets.QFormLayout] = {}
 
         for ctrl in ctrls:
+
+            if not is_control_type_supported(ctrl):
+                continue
+
             group_name = ctrl.definition.group.name
 
             if group_name not in groups:

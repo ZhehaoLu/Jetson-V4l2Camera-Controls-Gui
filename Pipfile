@@ -4,7 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-pyside6 = "*"
+pyside6 = "6.8.0"
+linuxpy = "*"
 
 [dev-packages]
 ruff = "*"
